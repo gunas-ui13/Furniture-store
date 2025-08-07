@@ -1,7 +1,7 @@
 import CartItem from "../components/CartItem";
+import { Link } from "react-router-dom"; // import Link
 
 function Cart({ cartItems, updateQuantity, removeItem }) {
-  // Calculate total
   const total = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -24,6 +24,11 @@ function Cart({ cartItems, updateQuantity, removeItem }) {
             />
           ))}
           <h3>Total: ₹{total}</h3>
+
+          {/* ✅ Proceed to Checkout button */}
+          <Link to="/checkout">
+            <button style={{ marginTop: "20px" }}>Proceed to Checkout</button>
+          </Link>
         </>
       )}
     </div>

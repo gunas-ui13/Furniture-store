@@ -2,13 +2,14 @@ import { useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import ProductDetail from "./pages/ProductDetail";
+import Products from "./pages/Products";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout"; // ✅ New Import
 import Header from "./components/Header";
 
 function App() {
-  const [cartItems, setCartItems] = useState([]); // Start with empty cart
+  const [cartItems, setCartItems] = useState([]);
 
-  // Add to cart
   const addToCart = (product) => {
     setCartItems((prev) => {
       const existingItem = prev.find((item) => item.id === product.id);
@@ -23,12 +24,10 @@ function App() {
     });
   };
 
-  // Remove from cart
   const removeItem = (id) => {
     setCartItems((prev) => prev.filter((item) => item.id !== id));
   };
 
-  // Update quantity
   const updateQuantity = (id, newQty) => {
     setCartItems((prev) =>
       prev.map((item) =>
@@ -42,6 +41,7 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/products" element={<Products />} />
         <Route
           path="/product/:id"
           element={<ProductDetail addToCart={addToCart} />}
@@ -56,6 +56,7 @@ function App() {
             />
           }
         />
+        <Route path="/checkout" element={<Checkout />} /> {/* ✅ New Route */}
       </Routes>
     </Router>
   );
